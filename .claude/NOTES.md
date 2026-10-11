@@ -34,7 +34,7 @@
 - **Site layout tokens** — use `--site-gutter-x`, `--site-pad-bottom`, `--site-block-gap` in `globals.css` for all page shells; responsive overrides at 860px / 640px.
 - **Post outline** — sticky on `.post-outline-root`; IntersectionObserver spy; Playbook/GEO are topic tags.
 - **Inline D2** — getBBox viewBox trim; transparent viewport; no CSS squash.
-- **`date` = editorial publish date**, never sync day — publish scripts preserve existing `content/posts/` dates on re-sync from `03 Published/`.
+- **`date` = editorial publish date** in vault frontmatter (SSOT) — sync copies vault `date` into `content/posts/`; never substitute sync/publish day.
 - **One slug = one vault file** — published posts live only in `03 Published/`; delete ideas dupes (` 1.md` suffix).
 - **No Ulta on blog** — anonymize to generic beauty/retail; Vouch OK to name.
 

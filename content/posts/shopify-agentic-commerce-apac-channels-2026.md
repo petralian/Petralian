@@ -3,7 +3,7 @@ title: >-
   Shopify Agentic Commerce for APAC: WeChat, LINE, and Grab Without Duplicating
   Catalogs
 slug: shopify-agentic-commerce-apac-channels-2026
-date: 2026-10-09T00:00:00.000Z
+date: 2026-08-21T00:00:00.000Z
 tags:
   - Ecommerce
   - APAC

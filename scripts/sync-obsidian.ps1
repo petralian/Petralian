@@ -658,15 +658,6 @@ function Publish-ObsidianFile {
   $content = $content -replace '(?m)^category:\s*.+\r?\n', ''
   $content = Resolve-Images -content $content -articleFolder $file.DirectoryName -dryRun $DryRun.IsPresent
 
-  # Preserve editorial publish date when re-syncing live posts from vault
-  if (Test-Path $destFile) {
-    $existing = Get-Content $destFile -Raw -Encoding UTF8
-    if ($existing -match '(?m)^date:\s*(.+)$') {
-      $existingDate = $Matches[1].Trim()
-      $content = [regex]::Replace($content, '(?m)^date:\s*.+$', { "date: $existingDate" })
-    }
-  }
-
   if ($DryRun) {
     Write-Host "[DryRun] Would sync: $($file.Name) -> posts/$slug.md" -ForegroundColor Cyan
     return $slug

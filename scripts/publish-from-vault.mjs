@@ -341,16 +341,6 @@ for (const filename of readdirSync(sitePosts).filter(f => f.endsWith('.md'))) {
 const copied = [];
 const processedSlugs = new Set();
 
-function preserveExistingDate(slug, content) {
-  const destFile = join(sitePosts, `${slug}.md`);
-  if (!existsSync(destFile)) return content;
-  const existing = readFileSync(destFile, 'utf8');
-  const m = existing.match(/^date:\s*(.+)$/m);
-  if (!m) return content;
-  const existingDate = m[1].trim();
-  return content.replace(/^date:\s*.+$/m, `date: ${existingDate}`);
-}
-
 function publishFile(filePath, articleFolder, sourceLabel) {
   console.log(`\nProcessing [${sourceLabel}]: ${basename(filePath)}`);
 
@@ -361,7 +351,6 @@ function publishFile(filePath, articleFolder, sourceLabel) {
   content = content.replace(/^category:\s*.+\r?\n/gm, '');
   content = resolveImages(content, articleFolder);
   content = stripVaultOnlyFrontmatter(content);
-  content = preserveExistingDate(slug, content);
 
   writeFileSync(join(sitePosts, `${slug}.md`), content, { encoding: 'utf8' });
   console.log(`  → content/posts/${slug}.md`);
