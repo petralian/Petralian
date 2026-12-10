@@ -30,7 +30,7 @@ class Settings extends AdminController
         }
 
         $data['title'] = _l('petralian_google_login_settings');
-        $data['redirect_uri'] = site_url('petralian_google_login/oauth/callback');
+        $data['redirect_uri'] = petralian_google_login_redirect_uri();
         $data['client_secret_placeholder'] = petralian_google_login_get_client_secret() !== '' ? '********' : '';
 
         $this->load->view('settings', $data);
