@@ -13,7 +13,7 @@ CRM_DIR="${CRM_DIR:-/www/wwwroot/crm.petralian.com}"
 REPO_ROOT="${REPO_ROOT:-/www/wwwroot/petralian}"
 MODULE_SRC="${REPO_ROOT}/deploy/crm-perfex/modules/petralian_google_login"
 MODULE_DST="${CRM_DIR}/modules/petralian_google_login"
-VERSION="1.0.0"
+VERSION="1.0.1"
 
 if [[ ! -d "$MODULE_SRC" ]]; then
   echo "Missing module source: $MODULE_SRC (git pull petralian repo first)" >&2

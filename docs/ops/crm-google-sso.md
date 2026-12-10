@@ -51,8 +51,8 @@ SSH: port **2245**, host `46.224.49.175` (see `docs/ops/services.yaml.example` â
 
 | Surface | Button hook | Start URL |
 |---------|-------------|-----------|
-| Staff | `after_admin_login_form_start` | `/petralian_google_login/oauth/start/staff` |
-| Client | `clients_login_form_start` | `/petralian_google_login/oauth/start/client` |
+| Staff | `after_admin_login_form_start` | `/petralian_google_login/oauth/start?context=staff` (also `/oauth/start/staff`) |
+| Client | `clients_login_form_start` | `/petralian_google_login/oauth/start?context=client` (also `/oauth/start/client`) |
 
 After Google returns, the module matches **staff** (`tblstaff.email`) or **contact** (`tblcontacts.email`). It does not auto-create accounts. Staff with 2FA follow the normal Perfex two-factor screens.
 

@@ -5,7 +5,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /*
 Module Name: Petralian Google Login
 Description: Sign in with Google for staff admin and client login (server-side OAuth; no secret in JS).
-Version: 1.0.0
+Version: 1.0.1
 Requires at least: 2.3.*
 */
 
@@ -19,14 +19,22 @@ register_activation_hook(PETRALIAN_GOOGLE_LOGIN_MODULE, 'petralian_google_login_
 register_language_files(PETRALIAN_GOOGLE_LOGIN_MODULE, [PETRALIAN_GOOGLE_LOGIN_MODULE]);
 
 /**
+ * OAuth client ID present (button can render; secret is server-side only).
+ */
+function petralian_google_login_can_show_button()
+{
+    $clientId = get_option('petralian_google_login_client_id');
+
+    return $clientId !== '' && $clientId !== null;
+}
+
+/**
  * @return bool
  */
 function petralian_google_login_is_configured()
 {
-    $clientId = get_option('petralian_google_login_client_id');
-    $secret   = petralian_google_login_get_client_secret();
-
-    return $clientId !== '' && $clientId !== null && $secret !== '';
+    return petralian_google_login_can_show_button()
+        && petralian_google_login_get_client_secret() !== '';
 }
 
 function petralian_google_login_get_client_secret()
@@ -51,13 +59,13 @@ function petralian_google_login_admin_button()
     if (get_option('petralian_google_login_enable_staff') != '1') {
         return;
     }
-    if (! petralian_google_login_is_configured()) {
+    if (! petralian_google_login_can_show_button()) {
         return;
     }
 
-    $CI = &get_instance();
-    $data['start_url'] = site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start/staff');
-    $CI->load->view(PETRALIAN_GOOGLE_LOGIN_MODULE . '/google_button', $data);
+    petralian_google_login_echo_button(
+        site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start?context=staff')
+    );
 }
 
 function petralian_google_login_client_button()
@@ -65,13 +73,28 @@ function petralian_google_login_client_button()
     if (get_option('petralian_google_login_enable_client') != '1') {
         return;
     }
-    if (! petralian_google_login_is_configured()) {
+    if (! petralian_google_login_can_show_button()) {
         return;
     }
 
-    $CI = &get_instance();
-    $data['start_url'] = site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start/client');
-    $CI->load->view(PETRALIAN_GOOGLE_LOGIN_MODULE . '/google_button', $data);
+    petralian_google_login_echo_button(
+        site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start?context=client')
+    );
+}
+
+/**
+ * Hook callbacks run outside a module controller; load the partial by path.
+ */
+function petralian_google_login_echo_button($start_url)
+{
+    $view = module_views_path(PETRALIAN_GOOGLE_LOGIN_MODULE, 'google_button.php');
+    if (! is_file($view)) {
+        return;
+    }
+
+    $start_url = $start_url;
+
+    include $view;
 }
 
 function petralian_google_login_init_menu()
