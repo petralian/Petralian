@@ -20,6 +20,7 @@
 
 ## CRM (Perfex on VPS)
 - **Google Settings fields are easy to swap** — `google_client_id` is echoed on the login page; never put a `GOCSPX-*` secret there. `google_api_key` is the Maps key (`google_api` in JS), not an OAuth secret. **Sign in with Google** is the `petralian_google_login` Perfex module (`docs/ops/crm-google-sso.md`); OAuth secret lives in **Setup → Google sign-in** only. After GCP rotation, **do not** paste secrets into **Google API Key**. Hardening: `scripts/patch-crm-perfex-google-js.sh`. Run `node scripts/audit-crm-oauth.mjs` after changes. Runbook: `docs/ops/crm-google-oauth-incident-2026-12-10.md`.
+- **Perfex module version bumps need migration files** — each `Version:` change requires `modules/petralian_google_login/migrations/NNN_version_NNN.php` (dots stripped: `1.0.3` → `103`). Without them, **Setup → Modules → Upgrade Database** errors with “No migration could be found…”. Keep `install.php` `PETRALIAN_GOOGLE_LOGIN_VERSION` in sync with the module header.
 
 ## Session / memory
 - **Never skip Start of Session** — user expects Obsidian session note, summaries, bridge, and feature updates alongside code.
