@@ -21,7 +21,7 @@ class Google_oauth_service
      */
     public function provider()
     {
-        $clientId = get_option('petralian_google_login_client_id');
+        $clientId = petralian_google_login_get_client_id();
         $secret   = petralian_google_login_get_client_secret();
 
         if ($clientId === '' || $secret === '') {
