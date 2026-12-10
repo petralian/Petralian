@@ -5,7 +5,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /*
 Module Name: Petralian Google Login
 Description: Sign in with Google for staff admin and client login (server-side OAuth; no secret in JS).
-Version: 1.0.2
+Version: 1.0.3
 Requires at least: 2.3.*
 */
 
