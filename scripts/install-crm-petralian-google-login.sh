@@ -14,7 +14,7 @@ REPO_ROOT="${REPO_ROOT:-/www/wwwroot/petralian}"
 MODULE_SRC="${REPO_ROOT}/deploy/crm-perfex/modules/petralian_google_login"
 MODULE_DST="${CRM_DIR}/modules/petralian_google_login"
 MODULE_VERSION="1.0.3"
-# Perfex tblmodules.installed_version uses dots stripped (1.0.3 → 103).
+# Perfex migrations use stripped digits; tblmodules.installed_version stores semver (e.g. 1.0.3).
 INSTALLED_VERSION="${MODULE_VERSION//./}"
 
 if [[ ! -d "$MODULE_SRC" ]]; then
@@ -33,7 +33,7 @@ if (\$m->connect_error) { fwrite(STDERR, 'DB failed\n'); exit(1); }
 \$name = 'petralian_google_login';
 \$res = \$m->query(\"SELECT id FROM tblmodules WHERE module_name='\$name'\");
 if (\$res && \$res->num_rows === 0) {
-  \$m->query(\"INSERT INTO tblmodules (module_name, installed_version, active) VALUES ('\$name', '${INSTALLED_VERSION}', 1)\");
+  \$m->query(\"INSERT INTO tblmodules (module_name, installed_version, active) VALUES ('\$name', '${MODULE_VERSION}', 1)\");
   echo \"Registered module in tblmodules\n\";
 } else {
   echo \"Module row exists — leave installed_version for Setup → Modules → Upgrade Database, or bump via Perfex UI.\n\";
