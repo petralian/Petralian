@@ -1,0 +1,62 @@
+# Perfex CRM — Sign in with Google (module)
+
+Petralian ships **server-side OAuth** as a Perfex module (`petralian_google_login`). It does not patch core login views; upgrades to Perfex should survive module replacement via `scripts/install-crm-petralian-google-login.sh`.
+
+## Package location
+
+| Artifact | Path |
+|----------|------|
+| Module source | `deploy/crm-perfex/modules/petralian_google_login/` |
+| VPS install | `scripts/install-crm-petralian-google-login.sh` |
+| JS leak sanitizer (separate) | `scripts/patch-crm-perfex-google-js.sh` |
+
+The **OAuth client secret** is stored only in `tbloptions.petralian_google_login_client_secret` (encrypted). It is never emitted in login HTML. Keep running `node scripts/audit-crm-oauth.mjs` after CRM Google-related changes.
+
+## GCP (Petralian v9) — Nathan
+
+OAuth client: `89330189241-4mohfad3aqpqv90b3tib5dm0nfajamcn.apps.googleusercontent.com`
+
+**Authorized redirect URIs** (add exactly):
+
+- `https://crm.petralian.com/petralian_google_login/oauth/callback`
+
+**Authorized JavaScript origins** (recommended):
+
+- `https://crm.petralian.com`
+
+Do not paste `GOCSPX-*` into Perfex **Setup → Settings → Google** (Picker / Maps). Set the secret only under **Setup → Google sign-in** in CRM admin.
+
+## VPS install / upgrade
+
+```bash
+cd /www/wwwroot/petralian && git pull
+bash scripts/install-crm-petralian-google-login.sh
+# Optional: re-apply core JS sanitizer after Perfex core upgrade
+bash scripts/patch-crm-perfex-google-js.sh
+node scripts/audit-crm-oauth.mjs
+```
+
+SSH: port **2245**, host `46.224.49.175` (see `docs/ops/services.yaml.example` → `services.crm`).
+
+## CRM admin configuration
+
+1. Sign in to `https://crm.petralian.com/admin`
+2. **Setup → Google sign-in**
+3. Enable staff and/or client login
+4. Confirm **OAuth client ID** matches GCP
+5. Paste **OAuth client secret** (rotated secret after any public leak)
+6. Save
+
+## Behaviour
+
+| Surface | Button hook | Start URL |
+|---------|-------------|-----------|
+| Staff | `after_admin_login_form_start` | `/petralian_google_login/oauth/start/staff` |
+| Client | `clients_login_form_start` | `/petralian_google_login/oauth/start/client` |
+
+After Google returns, the module matches **staff** (`tblstaff.email`) or **contact** (`tblcontacts.email`). It does not auto-create accounts. Staff with 2FA follow the normal Perfex two-factor screens.
+
+## Related
+
+- OAuth leak incident: `docs/ops/crm-google-oauth-incident-2026-12-10.md`
+- CRM host: `docs/seo/crm-noindex.md`
