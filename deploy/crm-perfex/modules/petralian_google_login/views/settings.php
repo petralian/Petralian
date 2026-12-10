@@ -31,6 +31,13 @@
                             ['placeholder' => $client_secret_placeholder, 'autocomplete' => 'off']
                         ); ?>
                         <p class="text-muted">
+                            <?= _l('petralian_google_login_fallback_hint'); ?>
+                        </p>
+                        <p class="text-muted">
+                            <?= _l('petralian_google_login_effective_client_id'); ?>
+                            <code><?= html_escape(petralian_google_login_get_client_id()); ?></code>
+                        </p>
+                        <p class="text-muted">
                             <?= _l('petralian_google_login_redirect_uris'); ?><br>
                             <code><?= html_escape($redirect_uri); ?></code>
                         </p>

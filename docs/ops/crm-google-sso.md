@@ -44,15 +44,24 @@ SSH: port **2245**, host `46.224.49.175` (see `docs/ops/services.yaml.example` �
 2. **Setup → Google sign-in**
 3. Enable staff and/or client login
 4. Confirm **OAuth client ID** matches GCP
-5. Paste **OAuth client secret** (rotated secret after any public leak)
+5. Paste **OAuth client secret** (rotated secret after any public leak), unless Email → Google already uses the **same** OAuth client ID (then the module reuses that encrypted secret).
 6. Save
+
+**Fallbacks (no duplicate entry when already set elsewhere):**
+
+| Value | Module field | Fallback |
+|-------|----------------|----------|
+| Client ID | `petralian_google_login_client_id` | Perfex `google_client_id` (Settings → Google) |
+| Client secret | `petralian_google_login_client_secret` | Encrypted `google_mail_client_secret` only if `google_mail_client_id` equals the effective client ID |
+
+Never use `google_api_key` (Maps / `google_api` in JS) for SSO secrets.
 
 ## Behaviour
 
 | Surface | Button hook | Start URL |
 |---------|-------------|-----------|
-| Staff | `after_admin_login_form_start` | `/petralian_google_login/oauth/start/staff` |
-| Client | `clients_login_form_start` | `/petralian_google_login/oauth/start/client` |
+| Staff | `after_admin_login_form_start` | `/petralian_google_login/oauth/start?context=staff` (also `/oauth/start/staff`) |
+| Client | `clients_login_form_start` | `/petralian_google_login/oauth/start?context=client` (also `/oauth/start/client`) |
 
 After Google returns, the module matches **staff** (`tblstaff.email`) or **contact** (`tblcontacts.email`). It does not auto-create accounts. Staff with 2FA follow the normal Perfex two-factor screens.
 

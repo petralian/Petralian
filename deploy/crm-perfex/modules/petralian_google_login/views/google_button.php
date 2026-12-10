@@ -1,7 +1,4 @@
 <?php defined('BASEPATH') or exit('No direct script access allowed'); ?>
-<div class="petralian-google-login-divider tw-text-center tw-my-4">
-    <span class="tw-text-neutral-500 tw-text-sm"><?= _l('petralian_google_login_or_divider'); ?></span>
-</div>
 <div class="petralian-google-login tw-mb-2">
     <a class="btn btn-default btn-block tw-flex tw-items-center tw-justify-center tw-gap-2"
         href="<?= html_escape($start_url); ?>">
@@ -13,4 +10,7 @@
         </svg>
         <?= _l('petralian_google_login_button'); ?>
     </a>
+</div>
+<div class="petralian-google-login-divider tw-text-center tw-my-4">
+    <span class="tw-text-neutral-500 tw-text-sm"><?= _l('petralian_google_login_or_divider'); ?></span>
 </div>

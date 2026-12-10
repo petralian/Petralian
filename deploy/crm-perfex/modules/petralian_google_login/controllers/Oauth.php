@@ -18,6 +18,10 @@ class Oauth extends App_Controller
      */
     public function start($audience = '')
     {
+        if ($audience === '' || $audience === null) {
+            $audience = $this->input->get('context');
+        }
+
         if ($audience !== 'staff' && $audience !== 'client') {
             show_404();
         }

@@ -5,7 +5,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 /*
 Module Name: Petralian Google Login
 Description: Sign in with Google for staff admin and client login (server-side OAuth; no secret in JS).
-Version: 1.0.0
+Version: 1.0.2
 Requires at least: 2.3.*
 */
 
@@ -18,32 +18,88 @@ hooks()->add_action('admin_init', 'petralian_google_login_init_menu');
 register_activation_hook(PETRALIAN_GOOGLE_LOGIN_MODULE, 'petralian_google_login_activation');
 register_language_files(PETRALIAN_GOOGLE_LOGIN_MODULE, [PETRALIAN_GOOGLE_LOGIN_MODULE]);
 
-/**
- * @return bool
- */
-function petralian_google_login_is_configured()
+function petralian_google_login_encryption()
 {
-    $clientId = get_option('petralian_google_login_client_id');
-    $secret   = petralian_google_login_get_client_secret();
-
-    return $clientId !== '' && $clientId !== null && $secret !== '';
-}
-
-function petralian_google_login_get_client_secret()
-{
-    $raw = get_option('petralian_google_login_client_secret');
-    if ($raw === '' || $raw === null) {
-        return '';
-    }
-
     $CI = &get_instance();
     if (! isset($CI->encryption)) {
         $CI->load->library('encryption');
     }
 
-    $decrypted = $CI->encryption->decrypt($raw);
+    return $CI->encryption;
+}
 
-    return $decrypted !== false ? $decrypted : '';
+/**
+ * Public OAuth client ID — module option, then Perfex Settings → Google (google_client_id).
+ */
+function petralian_google_login_get_client_id()
+{
+    $candidates = [
+        get_option('petralian_google_login_client_id'),
+        get_option('google_client_id'),
+    ];
+
+    foreach ($candidates as $id) {
+        $id = trim((string) $id);
+        if ($id === '') {
+            continue;
+        }
+        if (preg_match('/^GOCSPX-/i', $id)) {
+            continue;
+        }
+        if (! preg_match('/\.apps\.googleusercontent\.com$/i', $id)) {
+            continue;
+        }
+
+        return $id;
+    }
+
+    return '';
+}
+
+/**
+ * OAuth client secret — module encrypted option, then Email → Google (same client ID only).
+ * Never reads google_api_key (Maps key slot; must not be used for SSO).
+ */
+function petralian_google_login_get_client_secret()
+{
+    $secret = petralian_google_login_decrypt_option('petralian_google_login_client_secret');
+    if ($secret !== '') {
+        return $secret;
+    }
+
+    $clientId     = petralian_google_login_get_client_id();
+    $mailClientId = trim((string) get_option('google_mail_client_id'));
+
+    if ($clientId === '' || $mailClientId === '' || ! hash_equals($clientId, $mailClientId)) {
+        return '';
+    }
+
+    return petralian_google_login_decrypt_option('google_mail_client_secret');
+}
+
+function petralian_google_login_decrypt_option($optionName)
+{
+    $raw = get_option($optionName);
+    if ($raw === '' || $raw === null) {
+        return '';
+    }
+
+    $decrypted = petralian_google_login_encryption()->decrypt($raw);
+    if ($decrypted === false || $decrypted === '') {
+        return '';
+    }
+
+    if (preg_match('/\.apps\.googleusercontent\.com$/i', $decrypted)) {
+        return '';
+    }
+
+    return $decrypted;
+}
+
+function petralian_google_login_is_configured()
+{
+    return petralian_google_login_get_client_id() !== ''
+        && petralian_google_login_get_client_secret() !== '';
 }
 
 function petralian_google_login_admin_button()
@@ -55,9 +111,9 @@ function petralian_google_login_admin_button()
         return;
     }
 
-    $CI = &get_instance();
-    $data['start_url'] = site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start/staff');
-    $CI->load->view(PETRALIAN_GOOGLE_LOGIN_MODULE . '/google_button', $data);
+    petralian_google_login_echo_button(
+        site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start?context=staff')
+    );
 }
 
 function petralian_google_login_client_button()
@@ -69,9 +125,22 @@ function petralian_google_login_client_button()
         return;
     }
 
-    $CI = &get_instance();
-    $data['start_url'] = site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start/client');
-    $CI->load->view(PETRALIAN_GOOGLE_LOGIN_MODULE . '/google_button', $data);
+    petralian_google_login_echo_button(
+        site_url(PETRALIAN_GOOGLE_LOGIN_MODULE . '/oauth/start?context=client')
+    );
+}
+
+/**
+ * Hook callbacks run outside a module controller; load the partial by path.
+ */
+function petralian_google_login_echo_button($start_url)
+{
+    $view = module_views_path(PETRALIAN_GOOGLE_LOGIN_MODULE, 'google_button.php');
+    if (! is_file($view)) {
+        return;
+    }
+
+    include $view;
 }
 
 function petralian_google_login_init_menu()

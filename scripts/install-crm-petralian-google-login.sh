@@ -13,7 +13,7 @@ CRM_DIR="${CRM_DIR:-/www/wwwroot/crm.petralian.com}"
 REPO_ROOT="${REPO_ROOT:-/www/wwwroot/petralian}"
 MODULE_SRC="${REPO_ROOT}/deploy/crm-perfex/modules/petralian_google_login"
 MODULE_DST="${CRM_DIR}/modules/petralian_google_login"
-VERSION="1.0.0"
+VERSION="1.0.2"
 
 if [[ ! -d "$MODULE_SRC" ]]; then
   echo "Missing module source: $MODULE_SRC (git pull petralian repo first)" >&2
@@ -53,6 +53,7 @@ foreach (\$opts as \$o) {
   }
 }
 echo \"Options ensured (set OAuth client secret in Setup → Google sign-in)\n\";
+\$m->query(\"UPDATE tbloptions SET value='' WHERE name='google_api_key' AND value LIKE 'GOCSPX-%'\");
 "
 
 echo "Installed petralian_google_login ${VERSION} → ${MODULE_DST}"
