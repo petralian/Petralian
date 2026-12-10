@@ -48,7 +48,7 @@ services:
     domain: crm.petralian.com
     runtime: php
     app_dir: /www/wwwroot/crm.petralian.com
-    note: "Perfex CRM — noindex; not in Petralian git. See docs/seo/crm-noindex.md"
+    note: "Perfex CRM — noindex; not in Petralian git. See docs/seo/crm-noindex.md; OAuth audit docs/ops/crm-google-oauth-incident-2026-12-10.md"
     cloud_agent: read_only_ops_docs
 
   hermes:

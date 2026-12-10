@@ -18,6 +18,9 @@
 - **Retired:** self-hosted CouchDB + `obsidian-sync-mcp` on VPS — do not wire CouchDB MCP for vault access.
 - **Desk:** Official Sync → native `D:\` I/O and/or Obsidian MCP (`petralian-obsidian`). **Cloud:** Obsidian MCP (Dashboard) + `vault-petralian` git mirror fallback. **Retired:** VPS CouchDB / `obsidian-sync-mcp`.
 
+## CRM (Perfex on VPS)
+- **Google Settings fields are easy to swap** — `google_client_id` is echoed on the login page; never put a `GOCSPX-*` secret there. `google_api_key` is the Maps key (`google_api` in JS), not the OAuth client ID. Run `node scripts/audit-crm-oauth.mjs` after changes. Runbook: `docs/ops/crm-google-oauth-incident-2026-12-10.md`.
+
 ## Session / memory
 - **Never skip Start of Session** — user expects Obsidian session note, summaries, bridge, and feature updates alongside code.
 - **Every assistant reply** must open with **Session context** and end with the **session footer** — canonical: `00_Brain/Conventions/Response Footer Contract.md`; enforced: `.cursor/rules/response-footer.mdc`.
