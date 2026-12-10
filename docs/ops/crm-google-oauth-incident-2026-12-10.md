@@ -35,12 +35,18 @@ Never paste `GOCSPX-*` into either field.
 5. **Google Picker** — enable only if needed; still no secret field here
 6. **Email / Gmail** — separate **Client ID** and **Client Secret** under email settings; secret must stay server-side only
 
+## Regression (same day, post GCP rotation)
+
+After Nathan **reset the OAuth client secret** in GCP, the new `GOCSPX-*` value was saved in Perfex **Setup → Settings → Google → Google API Key** (`tbloptions.google_api_key`). Stock Perfex always prints that option as `google_api` in client-area JS (`themes_helper.php`), including `/authentication/login`, so the **new** secret was public within minutes.
+
+DB-only correction is not enough: mis-typed secrets must be **stripped before JS output**.
+
 ## VPS fix applied (2026-12-10)
 
-Cloud agent corrected `tbloptions` via SSH (`VPS_SSH_KEY`, port **2245**, host from `VPS_HOST` / inventory `46.224.49.175`):
+Cloud agent via SSH (`VPS_SSH_KEY`, port **2245**, host from `VPS_HOST` / inventory `46.224.49.175`):
 
-- `google_client_id` → public client ID
-- `google_api_key` → empty (removed misplaced client ID)
+1. **`tbloptions`:** `google_client_id` → public OAuth client ID; `google_api_key` cleared when value matches `GOCSPX-*` (Maps key field must not hold OAuth secrets).
+2. **Code:** Sanitizer helpers inlined in `themes_helper.php`; `admin_helper.php` JS config uses the same functions (canonical source: `deploy/crm-perfex/petralian_google_helper.php`). Re-apply with `scripts/patch-crm-perfex-google-js.sh` after Perfex upgrades.
 
 Verification:
 
@@ -51,9 +57,9 @@ curl -sS 'https://crm.petralian.com/authentication/login' | rg 'GOCSPX|google_cl
 
 Expect: **no** `GOCSPX-*`; `google_client_id` shows `.apps.googleusercontent.com`; `google_api` empty unless a real Maps key is configured.
 
-## Nathan — one-time GCP rotation (required)
+## Nathan — GCP rotation (required again after this fix)
 
-The exposed `GOCSPX-*` client secret (named in Google’s alert email) must be treated as compromised even after the CRM config fix.
+The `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` secret (and any prior leak) must be treated as **burned**. Rotate **after** login HTML is clean (`node scripts/audit-crm-oauth.mjs` passes).
 
 1. Open [Google Cloud Console](https://console.cloud.google.com/) → project **Petralian v9**
 2. **APIs & Services → Credentials** → OAuth 2.0 Client IDs → client `89330189241-…`
