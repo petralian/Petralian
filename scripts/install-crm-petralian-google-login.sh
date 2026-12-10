@@ -13,7 +13,9 @@ CRM_DIR="${CRM_DIR:-/www/wwwroot/crm.petralian.com}"
 REPO_ROOT="${REPO_ROOT:-/www/wwwroot/petralian}"
 MODULE_SRC="${REPO_ROOT}/deploy/crm-perfex/modules/petralian_google_login"
 MODULE_DST="${CRM_DIR}/modules/petralian_google_login"
-VERSION="1.0.3"
+MODULE_VERSION="1.0.3"
+# Perfex tblmodules.installed_version uses dots stripped (1.0.3 → 103).
+INSTALLED_VERSION="${MODULE_VERSION//./}"
 
 if [[ ! -d "$MODULE_SRC" ]]; then
   echo "Missing module source: $MODULE_SRC (git pull petralian repo first)" >&2
@@ -31,11 +33,11 @@ if (\$m->connect_error) { fwrite(STDERR, 'DB failed\n'); exit(1); }
 \$name = 'petralian_google_login';
 \$res = \$m->query(\"SELECT id FROM tblmodules WHERE module_name='\$name'\");
 if (\$res && \$res->num_rows === 0) {
-  \$m->query(\"INSERT INTO tblmodules (module_name, installed_version, active) VALUES ('\$name', '${VERSION}', 1)\");
+  \$m->query(\"INSERT INTO tblmodules (module_name, installed_version, active) VALUES ('\$name', '${INSTALLED_VERSION}', 1)\");
   echo \"Registered module in tblmodules\n\";
 } else {
-  \$m->query(\"UPDATE tblmodules SET installed_version='${VERSION}', active=1 WHERE module_name='\$name'\");
-  echo \"Updated tblmodules row\n\";
+  echo \"Module row exists — leave installed_version for Setup → Modules → Upgrade Database, or bump via Perfex UI.\n\";
+  \$m->query(\"UPDATE tblmodules SET active=1 WHERE module_name='\$name'\");
 }
 \$opts = [
   ['petralian_google_login_enable_staff', '1'],
@@ -56,6 +58,6 @@ echo \"Options ensured (set OAuth client secret in Setup → Google sign-in)\n\"
 \$m->query(\"UPDATE tbloptions SET value='' WHERE name='google_api_key' AND value LIKE 'GOCSPX-%'\");
 "
 
-echo "Installed petralian_google_login ${VERSION} → ${MODULE_DST}"
+echo "Installed petralian_google_login ${MODULE_VERSION} (${INSTALLED_VERSION}) → ${MODULE_DST}"
 echo "Next: Setup → Google sign-in (admin) — paste GOCSPX secret (server-side only)."
 echo "GCP redirect URI: https://crm.petralian.com/petralian_google_login/oauth/callback"

@@ -34,6 +34,8 @@ Do not paste `GOCSPX-*` into Perfex **Setup → Settings → Google** (Picker / 
 
 ## VPS install / upgrade
 
+Module versions use Perfex migrations (`migrations/NNN_version_NNN.php`; `Version: 1.0.3` → `103`). After copying files, open **Setup → Modules** and click **Upgrade Database** on `petralian_google_login` if the badge appears (required when `installed_version` lags the header).
+
 ```bash
 cd /www/wwwroot/petralian && git pull
 bash scripts/install-crm-petralian-google-login.sh
