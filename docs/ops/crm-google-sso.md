@@ -16,13 +16,19 @@ The **OAuth client secret** is stored only in `tbloptions.petralian_google_login
 
 OAuth client: `89330189241-4mohfad3aqpqv90b3tib5dm0nfajamcn.apps.googleusercontent.com`
 
-**Authorized redirect URIs** (add exactly):
+**Authorized redirect URIs** — paste exactly one line (no trailing slash, no `index.php`, `https` only):
 
-- `https://crm.petralian.com/petralian_google_login/oauth/callback`
+```
+https://crm.petralian.com/petralian_google_login/oauth/callback
+```
 
-**Authorized JavaScript origins** (recommended):
+**Authorized JavaScript origins** — paste exactly:
 
-- `https://crm.petralian.com`
+```
+https://crm.petralian.com
+```
+
+The module sends this `redirect_uri` on the authorize request (`petralian_google_login_redirect_uri()` from `APP_BASE_URL`). It must match the Console entry byte-for-byte.
 
 Do not paste `GOCSPX-*` into Perfex **Setup → Settings → Google** (Picker / Maps). Set the secret only under **Setup → Google sign-in** in CRM admin.
 

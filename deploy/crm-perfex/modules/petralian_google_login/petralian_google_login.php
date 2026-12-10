@@ -18,6 +18,18 @@ hooks()->add_action('admin_init', 'petralian_google_login_init_menu');
 register_activation_hook(PETRALIAN_GOOGLE_LOGIN_MODULE, 'petralian_google_login_activation');
 register_language_files(PETRALIAN_GOOGLE_LOGIN_MODULE, [PETRALIAN_GOOGLE_LOGIN_MODULE]);
 
+/**
+ * Canonical OAuth redirect URI (must match Google Cloud Console exactly).
+ */
+function petralian_google_login_redirect_uri()
+{
+    if (defined('APP_BASE_URL')) {
+        return rtrim(APP_BASE_URL, '/') . '/petralian_google_login/oauth/callback';
+    }
+
+    return rtrim(site_url('petralian_google_login/oauth/callback'), '/');
+}
+
 function petralian_google_login_encryption()
 {
     $CI = &get_instance();

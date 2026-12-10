@@ -31,7 +31,7 @@ class Google_oauth_service
         return new Google([
             'clientId'     => $clientId,
             'clientSecret' => $secret,
-            'redirectUri'  => site_url('petralian_google_login/oauth/callback'),
+            'redirectUri'  => petralian_google_login_redirect_uri(),
         ]);
     }
 
