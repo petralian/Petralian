@@ -75,5 +75,7 @@ The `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` secret (and any prior leak) must be tr
 
 ## Related
 
+- Google SSO module: [`crm-google-sso.md`](crm-google-sso.md)
+
 - CRM host map: `docs/seo/crm-noindex.md`
 - Fleet SSOT: `fleet-repos/ops/services.yaml` (`services.crm`)

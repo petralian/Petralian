@@ -19,7 +19,7 @@
 - **Desk:** Official Sync → native `D:\` I/O and/or Obsidian MCP (`petralian-obsidian`). **Cloud:** Obsidian MCP (Dashboard) + `vault-petralian` git mirror fallback. **Retired:** VPS CouchDB / `obsidian-sync-mcp`.
 
 ## CRM (Perfex on VPS)
-- **Google Settings fields are easy to swap** — `google_client_id` is echoed on the login page; never put a `GOCSPX-*` secret there. `google_api_key` is the Maps key (`google_api` in JS), not an OAuth secret. After GCP rotation, **do not** paste the new secret into **Google API Key**. Hardening: `scripts/patch-crm-perfex-google-js.sh` strips `GOCSPX-*` before JS output. Run `node scripts/audit-crm-oauth.mjs` after changes. Runbook: `docs/ops/crm-google-oauth-incident-2026-12-10.md`.
+- **Google Settings fields are easy to swap** — `google_client_id` is echoed on the login page; never put a `GOCSPX-*` secret there. `google_api_key` is the Maps key (`google_api` in JS), not an OAuth secret. **Sign in with Google** is the `petralian_google_login` Perfex module (`docs/ops/crm-google-sso.md`); OAuth secret lives in **Setup → Google sign-in** only. After GCP rotation, **do not** paste secrets into **Google API Key**. Hardening: `scripts/patch-crm-perfex-google-js.sh`. Run `node scripts/audit-crm-oauth.mjs` after changes. Runbook: `docs/ops/crm-google-oauth-incident-2026-12-10.md`.
 
 ## Session / memory
 - **Never skip Start of Session** — user expects Obsidian session note, summaries, bridge, and feature updates alongside code.
