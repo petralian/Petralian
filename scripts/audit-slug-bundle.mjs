@@ -106,6 +106,13 @@ function auditArticle(filePath, { oldSlug } = {}) {
   for (const slot of bodySlots) {
     const fn = slot?.filename;
     if (!fn) continue;
+  const isInlineD2 = fn === "inline-d2";
+    if (isInlineD2) {
+      if (!body.includes("```d2")) {
+        errors.push(`body_images ${slot.id}: inline-d2 set but no \`\`\`d2 fence in body`);
+      }
+      continue;
+    }
     if (isBadSeoFilename(fn)) {
       errors.push(`body_images ${slot.id}: non-SEO filename "${fn}" — use ${slug}-body-${slot.id}-descriptor.ext`);
     } else if (!isCanonicalAsset(fn, slug)) {
