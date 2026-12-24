@@ -1,7 +1,7 @@
 ---
 title: AI Content Needs a Quality Operating System
 slug: ai-content-quality-operating-system-2026
-date: 2027-01-15T00:00:00.000Z
+date: 2026-12-23T00:00:00.000Z
 tags:
   - Generative AI
   - AI in Marketing
