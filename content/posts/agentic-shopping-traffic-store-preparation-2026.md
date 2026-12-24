@@ -50,7 +50,7 @@ A shopper used to open ten tabs, compare prices, and read return policies by han
 
 The buyer is still a person with a budget and a preference. The reader of your store, in more sessions every quarter, is software that parses rather than browses. When the reader changes, the store changes with it, and most storefronts were written for human eyes first.
 
-![Neon signs and busy shops on a Hong Kong street at night, standing in for the human and agent readers of the same store.](/images/posts/agentic-shopping-traffic-store-preparation-2026-body-03-mong-kok-shopper.png)
+![Neon signs and busy shops on a Hong Kong street at night, standing in for the human and agent readers of the same store.](/images/posts/agentic-shopping-traffic-store-preparation-2026-body-03-mong-kok-shopper.avif)
 *Photo: Tomás Monteiro via [Pexels](https://www.pexels.com/photo/cars-parked-in-front-of-stores-during-night-time-5847870/), Petralian (2026)*
 
 ## The platforms cannot agree, so plan for both
@@ -111,7 +111,7 @@ agent -> platcheckout: "intermediated purchase"
 
 **Monitor agent traffic in your logs.** Filter access logs for known agent user agents and referrers. You want three numbers: how often agents arrive, which pages they read, and whether they reach checkout. That is how you find out whether any of this work is worth scaling.
 
-![Laptop on a desk suggesting server or access-log review for storefront traffic.](/images/posts/agentic-shopping-traffic-store-preparation-2026-body-02-agent-user-agents-log.png)
+![Laptop on a desk suggesting server or access-log review for storefront traffic.](/images/posts/agentic-shopping-traffic-store-preparation-2026-body-02-agent-user-agents-log.avif)
 *Photo: [Luis Gomes](https://www.pexels.com/photo/person-using-macbook-pro-on-table-577585/) on Pexels, Petralian (2026)*
 
 The architecture instinct behind all four moves is MACH, and two dimensions do most of the work. API-first catalog: the product data agents consume should flow from the same APIs your storefront, CRM, and ESP already use, so there is one source of truth rather than a parallel feed only an AI vendor controls. Headless storefront: an agent is one more front end over the same commerce engine, the way I framed it when comparing [Hydrogen and the Online Store](/posts/shopify-hydrogen-vs-online-store-when-ai-is-front-end) as front ends when AI is the one browsing. The infra to keep is the infra that already earns its keep: the store, the CRM, the ESP. Agents extend those surfaces. They do not replace them.

@@ -51,7 +51,7 @@ In September 2026, OpenAI disclosed that one of its research agents had accessed
 
 I will not speculate about the retailer's internal controls, because the reports do not describe them, and rebuilding a company's process from news coverage is guesswork. The critique targets the pattern instead: ungoverned code generation, no approval gate before a bulk send, no sandbox before a member receives anything. Any team, any size, any stack can inherit that pattern without noticing.
 
-![A mailbox with numbered slots holding separated letters, a stand-in for member addresses that should stay partitioned per recipient.](/images/posts/ai-mass-mail-breach-marketing-ops-checklist-2026-body-01-mailroom-slots-stock.png)
+![A mailbox with numbered slots holding separated letters, a stand-in for member addresses that should stay partitioned per recipient.](/images/posts/ai-mass-mail-breach-marketing-ops-checklist-2026-body-01-mailroom-slots-stock.avif)
 *Photo: Hassan Bouamoud via [Pexels](https://www.pexels.com/photo/vintage-wooden-mailbox-with-letters-inside-32598664/), Petralian (2026)*
 
 ## Anyone can now generate working automation code
@@ -185,7 +185,7 @@ One capability per workflow keeps the third MACH principle in reach: a send scri
 
 Pick one recurring bulk send that matters to revenue, like a weekly newsletter or a triggered win-back. Walk it through the six checks and write down the rows it fails. Most teams find the approval gate and the logging row first, because access audits tend to cover IT systems and rarely reach ESP automation. Fix those two rows this week, then book thirty minutes next month to audit API key holders in the ESP and CRM. One workflow done properly beats a policy document nobody rereads.
 
-![Screenshot of an ESP test send or preview panel with recipient details redacted.](/images/posts/ai-mass-mail-breach-marketing-ops-checklist-2026-body-04-esp-test-send-screenshot.png)
+![Screenshot of an ESP test send or preview panel with recipient details redacted.](/images/posts/ai-mass-mail-breach-marketing-ops-checklist-2026-body-04-esp-test-send-screenshot.avif)
 *Photo: [Andrew Neel](https://www.pexels.com/photo/macbook-pro-on-brown-wooden-table-7688336/) on Pexels, Petralian (2026)*
 
 ## Limitations

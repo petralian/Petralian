@@ -60,7 +60,7 @@ Third, review becomes an afterthought. QA happens after publishing, when correct
 
 The dentsu findings are one industry study among several this year pointing the same direction. Output keeps getting cheaper while trust stays expensive. That gap now shows up in search as well, because generative engines reward consistent quality over raw volume (I covered that shift in [How LLMs Are Reshaping Search](/posts/the-ai-revolution-how-llms-are-reshaping-search-and-the-future-of-seo)).
 
-![A printmaker working at a workshop press, a stand-in for sample checks before full volume.](/images/posts/ai-content-quality-operating-system-2026-body-02-print-proof-bench.png)
+![A printmaker working at a workshop press, a stand-in for sample checks before full volume.](/images/posts/ai-content-quality-operating-system-2026-body-02-print-proof-bench.avif)
 *Photo: Thoranin Duangsin via [Pexels](https://www.pexels.com/photo/woman-working-in-printing-workshop-9313700/), Petralian (2026)*
 
 ## The layers of an AI content quality operating system
