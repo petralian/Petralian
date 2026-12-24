@@ -58,6 +58,8 @@ jobs:
             bash scripts/deploy-on-vps.sh
 
       - name: Sync Production env secrets to VPS .env
+        env:
+          POST_PREVIEW_SECRET: ${{ secrets.POST_PREVIEW_SECRET }}
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -67,11 +69,9 @@ jobs:
           script_stop: true
           command_timeout: 5m
           envs: POST_PREVIEW_SECRET
-        env:
-          POST_PREVIEW_SECRET: ${{ secrets.POST_PREVIEW_SECRET }}
-        script: |
-          cd /www/wwwroot/petralian
-          bash scripts/sync-petralian-env-on-vps.sh
+          script: |
+            cd /www/wwwroot/petralian
+            bash scripts/sync-petralian-env-on-vps.sh
 
       - uses: actions/checkout@v4
 
