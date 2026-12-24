@@ -375,15 +375,20 @@ if (existsSync(obsidianPublished)) {
   }
 }
 
-// ── Image optimisation ────────────────────────────────────────────────────────
+// ── Image optimisation + markdown path rewrite (png/jpeg → avif) ─────────────
 if (copied.length > 0) {
-  const optimizeScript = join(repoRoot, 'scripts', 'optimize-images.mjs');
-  if (existsSync(optimizeScript)) {
-    console.log('\n── Image optimisation ───────────────────────────────────────────');
+  const rasterScript = join(repoRoot, 'scripts', 'raster-to-avif.mjs');
+  if (existsSync(rasterScript)) {
+    console.log('\n── AVIF pipeline (raster-to-avif + content/posts path rewrite) ──');
     try {
-      execSync(`node "${optimizeScript}"`, { stdio: 'inherit', cwd: repoRoot });
+      execSync(`node "${rasterScript}"`, { stdio: 'inherit', cwd: repoRoot });
     } catch (e) {
-      console.warn('Image optimisation failed (non-fatal):', e.message);
+      console.warn('AVIF pipeline failed — retry og sidecars only (non-fatal):', e.message);
+      try {
+        execSync(`node "${rasterScript}" --og-only`, { stdio: 'inherit', cwd: repoRoot });
+      } catch (e2) {
+        console.warn('AVIF og-only failed (non-fatal):', e2.message);
+      }
     }
     console.log('─────────────────────────────────────────────────────────────────');
   }

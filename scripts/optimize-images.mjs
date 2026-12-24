@@ -29,7 +29,7 @@ async function main() {
   const recompressed = await recompressAvifInDirectory(imagesDir, { dryRun });
 
   console.log(
-    `${tag}Done: ${renamed.size} converted, ${recompressed} ${out} recompressed (run raster-to-avif.mjs to update markdown paths)`
+    `${tag}Done: ${renamed.size} converted, ${recompressed} ${out} recompressed. Publish/sync must also run raster-to-avif.mjs to rewrite content/posts paths.`
   );
 }
 

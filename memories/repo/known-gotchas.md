@@ -27,7 +27,9 @@
 - **Every assistant reply** must open with **Session context** and end with the **session footer** — canonical: `00_Brain/Conventions/Response Footer Contract.md`; enforced: `.cursor/rules/response-footer.mdc`.
 - Drafts live in Obsidian `Blog/01 Drafts/` only — do not write `content/posts/` during writing sessions.
 - **`Blog/02 Ready to publish/` — never create new articles there.** User promotes from `01 Drafts`. Agents may **edit existing** `02 Ready` files only on **explicit user request**; validate slug/frontmatter and folder gate before any edit.
-- **Scheduled posts:** `date` in frontmatter gates visibility (`isPostPublished` in `src/lib/posts.ts`). Future-dated files can sit in `content/posts/` after sync; they 404 and stay off homepage/RSS/sitemap until editorial date (HK calendar day; pages revalidate hourly).
+- **Scheduled posts:** `date` in frontmatter gates visibility (`isPostPublished` in `src/lib/posts.ts`). Future-dated files can sit in `content/posts/` after sync; they 404 and stay off homepage/RSS/sitemap until editorial date (HK calendar day; pages revalidate hourly). **Private preview:** `?preview=` must match `POST_PREVIEW_SECRET` (not `CRON_SECRET`); see `isPostPreviewAuthorized` in `src/lib/posts.ts`.
+- **Cloud publish images:** `publish-from-vault.mjs` runs `raster-to-avif.mjs` after sync so `content/posts` paths match AVIF on disk. `optimize-images.mjs` alone does not rewrite markdown — stale `.png` refs = broken body images (heroes often already `.avif` in frontmatter).
+- **Inline D2:** slug bundle allows `body_images.filename: inline-d2` when the post body contains a ` ```d2 ` fence (`audit-slug-bundle.mjs`).
 
 ## Diagrams
 - Passing large SVG strings through **client** component props → blank diagram after hydration. Render SVG on **server** (`DiagramFigure`).

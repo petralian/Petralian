@@ -37,11 +37,12 @@ npm run publish:ready -- --slug my-article-slug  # one Ready post only
 6. **Hero diversity** — vault personality blocks + lane IDs; graphic-lane caps (`audit-hero-diversity.mjs`)
 7. **Preflight** — `02 Ready` + `03 Published`: format, best_for, body word count (≥50 blocking)
 
-### After `--publish` (sync-obsidian.ps1 — automatic, user never runs manually)
+### After `--publish` (sync-obsidian.ps1 or cloud `publish-from-vault.mjs`)
 
 1. **Vault → content/posts** with safe frontmatter strip (`gray-matter`, not regex)
-2. **SEO auto-fix** + `llms.txt`
-3. **Post-publish gates** (`run-post-publish-gates.mjs`):
+2. **`raster-to-avif.mjs`** — converts rasters under `public/images/posts/` to AVIF **and rewrites** `content/posts/*.md` image paths (`.png` → `.avif`). Local sync and cloud publish both run this; do **not** stop at `optimize-images.mjs` alone (files become AVIF but markdown stays `.png` → broken body images on site).
+3. **SEO auto-fix** + `llms.txt`
+4. **Post-publish gates** (`run-post-publish-gates.mjs`):
    - `audit-sync-integrity` — live body ≥85% of vault; format present
    - `audit-hero-diversity` — per-slug vault prompts
    - `audit-live-posts` — full `content/posts/` integrity
@@ -80,6 +81,23 @@ Agent runs the full loop — user does **not** run audit commands manually:
 | `PEXELS_API_KEY` | Pexels stock download + credit |
 | `UNSPLASH_ACCESS_KEY` | Unsplash stock download + credit |
 | `UNSPLASH_APP_ID` / `UNSPLASH_SECRET_KEY` | **Not needed** — OAuth only; Access Key is enough |
+
+## Scheduled / hidden posts (private preview)
+
+Use when Nathan wants articles on the VPS **before** the public editorial date:
+
+| Mechanism | Detail |
+|-----------|--------|
+| **Hide from lists** | Set vault `date:` to **future** calendar day (`Asia/Hong_Kong` via `isPostPublished`). Synced files may live in `content/posts/` early; homepage, `/posts`, RSS, and sitemap omit them until `date`. |
+| **Public URL** | `/posts/{slug}` without token → **404** until published. |
+| **Private preview** | `https://petralian.com/posts/{slug}?preview=` + **`POST_PREVIEW_SECRET`** (GitHub Environment **Production** + VPS `.env`). **Never** reuse `CRON_SECRET` for post preview. Unpublished previews get `robots: noindex`. |
+| **Deploy** | `POST_PREVIEW_SECRET` synced VPS ↔ GitHub on **Deploy to VPS** (`scripts/sync-petralian-env-on-vps.sh`, `scripts/ci/ensure-post-preview-secret-in-github.sh`). |
+
+## Inline D2 diagrams (`inline-d2`)
+
+- Body slot: `body_images[].filename: inline-d2`, `status: embedded`.
+- Article must include a fenced ` ```d2 ` block in the body.
+- `audit-slug-bundle.mjs` accepts `inline-d2` when a D2 fence exists (no PNG in `Attachments/`).
 
 ## Safety
 
