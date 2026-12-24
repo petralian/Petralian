@@ -1,7 +1,7 @@
 ---
 title: China AIGC Rules and the Cross-Border Creative Supply Chain
 slug: china-aigc-rules-creative-supply-chain-2026
-date: 2027-01-15T00:00:00.000Z
+date: 2026-12-17T00:00:00.000Z
 tags:
   - Generative AI
   - APAC
