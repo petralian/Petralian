@@ -150,11 +150,21 @@ export function getPostMeta(slug: string): PostMeta {
   };
 }
 
-export function getPost(slug: string): Post {
+/** Secret query param `?preview=` — same value as server `CRON_SECRET` (see newsletter cron auth). */
+export function isPostPreviewAuthorized(token: string | undefined | null): boolean {
+  const expected = process.env.CRON_SECRET || "";
+  if (!expected || !token) return false;
+  return token.trim() === expected;
+}
+
+export function getPost(
+  slug: string,
+  options?: { allowUnpublished?: boolean }
+): Post {
   const raw = readPostFile(slug);
   const { content } = matter(raw);
   const meta = getPostMeta(slug);
-  if (!isPostPublished(meta.date)) {
+  if (!options?.allowUnpublished && !isPostPublished(meta.date)) {
     throw new Error(`Post not published yet: ${slug}`);
   }
   return {

@@ -9,7 +9,13 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeRaw from "rehype-raw";
 import remarkGfm from "remark-gfm";
 import { format, parseISO } from "date-fns";
-import { getAllSlugs, getAllPosts, getPost, getPostLastModified } from "@/lib/posts";
+import {
+  getAllPosts,
+  getPost,
+  getPostLastModified,
+  isPostPreviewAuthorized,
+  isPostPublished,
+} from "@/lib/posts";
 import { getTopicUrl } from "@/lib/tag-slug";
 import FormatBadge from "@/components/FormatBadge";
 import { SITE_NAME, SITE_URL, AUTHOR_NAME } from "@/lib/constants";
@@ -30,17 +36,30 @@ const TaskListEnhancer = dynamic(() => import("@/components/TaskListEnhancer"));
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
-  return getAllSlugs().map((slug) => ({ slug }));
+  return getAllPosts().map((post) => ({ slug: post.slug }));
+}
+
+function previewTokenFromSearch(
+  searchParams: { preview?: string | string[] } | undefined
+): string | undefined {
+  const raw = searchParams?.preview;
+  if (typeof raw === "string") return raw;
+  if (Array.isArray(raw)) return raw[0];
+  return undefined;
 }
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string | string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
+  const allowUnpublished = isPostPreviewAuthorized(previewTokenFromSearch(sp));
   try {
-    const post = getPost(slug);
+    const post = getPost(slug, { allowUnpublished });
     const postUrl = `${SITE_URL}/posts/${slug}`;
     const modified = getPostLastModified(slug, post.date).toISOString();
     const ogImage = absoluteSocialShareUrl(post.featured_image);
@@ -67,6 +86,9 @@ export async function generateMetadata({
         description: post.seo_description || post.excerpt,
         ...(ogImage && { images: [ogImage] }),
       },
+      ...(!isPostPublished(post.date) && {
+        robots: { index: false, follow: false },
+      }),
     };
   } catch {
     return {};
@@ -83,14 +105,18 @@ function formatDate(dateStr: string): string {
 
 export default async function PostPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ preview?: string | string[] }>;
 }) {
   const { slug } = await params;
+  const sp = await searchParams;
+  const allowUnpublished = isPostPreviewAuthorized(previewTokenFromSearch(sp));
 
   let post;
   try {
-    post = getPost(slug);
+    post = getPost(slug, { allowUnpublished });
   } catch {
     notFound();
   }
