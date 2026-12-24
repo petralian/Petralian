@@ -51,6 +51,7 @@ nano .env   # paste secrets from Vercel → Settings → Environment Variables
 | `BREVO_API_KEY`, `BREVO_LIST_ID` | Newsletter subscribe |
 | `UNSUBSCRIBE_SECRET` | Unsubscribe + digest links |
 | `CRON_SECRET` | Weekly digest API auth |
+| `POST_PREVIEW_SECRET` | `?preview=` on scheduled (future-dated) posts only |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Orbit Rush leaderboard |
 
 Copy values from your Vercel project dashboard.
