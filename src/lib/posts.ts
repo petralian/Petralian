@@ -150,9 +150,9 @@ export function getPostMeta(slug: string): PostMeta {
   };
 }
 
-/** Secret query param `?preview=` — same value as server `CRON_SECRET` (see newsletter cron auth). */
+/** Secret query param `?preview=` — must match server `POST_PREVIEW_SECRET` (scheduled posts only). */
 export function isPostPreviewAuthorized(token: string | undefined | null): boolean {
-  const expected = process.env.CRON_SECRET || "";
+  const expected = process.env.POST_PREVIEW_SECRET || "";
   if (!expected || !token) return false;
   return token.trim() === expected;
 }
