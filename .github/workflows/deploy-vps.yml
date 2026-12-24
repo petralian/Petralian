@@ -42,6 +42,7 @@ jobs:
       (github.event.head_commit != null &&
        !contains(github.event.head_commit.message, '[skip ci]'))
     runs-on: ubuntu-latest
+    environment: Production
     steps:
       - name: Deploy over SSH
         uses: appleboy/ssh-action@v1.2.0
@@ -55,6 +56,33 @@ jobs:
           script: |
             cd /www/wwwroot/petralian
             bash scripts/deploy-on-vps.sh
+
+      - name: Sync Production env secrets to VPS .env
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: 2245
+          script_stop: true
+          command_timeout: 5m
+          envs: POST_PREVIEW_SECRET
+        env:
+          POST_PREVIEW_SECRET: ${{ secrets.POST_PREVIEW_SECRET }}
+        script: |
+          cd /www/wwwroot/petralian
+          bash scripts/sync-petralian-env-on-vps.sh
+
+      - uses: actions/checkout@v4
+
+      - name: Persist POST_PREVIEW_SECRET to GitHub (VPS → Production env)
+        if: always()
+        env:
+          PETRALIAN_ADMIN_PAT: ${{ secrets.PETRALIAN_ADMIN_PAT }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: bash scripts/ci/ensure-post-preview-secret-in-github.sh
 
       - name: Patch SiteMonitor digest sources (TAG)
         continue-on-error: true
